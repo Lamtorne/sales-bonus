@@ -17,6 +17,23 @@ function calculateSimpleRevenue(purchase, _product) {
  */
 function calculateBonusByProfit(index, total, seller) {
     // @TODO: Расчет бонуса от позиции в рейтинге
+    //Объявляем переменные скидок селлерам. Таким образом будет легко изменить в будущем
+    const top_discount = 0.15;
+    const mid_discount = 0.1;
+    const standard_discount = 0.05;
+    const last_discount = 0;
+
+    const { profit } = seller;
+
+    if(index === 0){
+        return profit * top_discount;
+    } else if (index === 1 || index === 2){
+        return profit * mid_discount;
+    } else if (index === total - 1){
+        return profit * last_discount;
+    } else {
+        return profit * standard_discount;
+    }
 }
 
 /**
