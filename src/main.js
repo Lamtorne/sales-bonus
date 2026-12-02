@@ -31,11 +31,11 @@ function calculateBonusByProfit(index, total, seller) {
 
     const { profit } = seller;
 
-    if(index === 0){
+    if (index === 0) {
         return profit * topBonus;
-    } else if (index === 1 || index === 2){
+    } else if (index === 1 || index === 2) {
         return profit * midBonus;
-    } else if (index === total - 1){
+    } else if (index === total - 1) {
         return profit * lastBonus;
     } else {
         return profit * standardBonus;
@@ -64,13 +64,13 @@ function analyzeSalesData(data, options) {
 
     // @TODO: Проверка наличия опций
 
-    if(!options || typeof options !== 'object') {
+    if (!options || typeof options !== 'object') {
         throw new Error('Опции не переданы');
     }
 
     const { calculateRevenue, calculateBonus } = options;
 
-    if(typeof calculateRevenue !== 'function'
+    if (typeof calculateRevenue !== 'function'
         || typeof calculateBonus !== 'function'
     ) {
         throw new Error('Функции расчета не переданы');
